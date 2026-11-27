@@ -1,1 +1,1 @@
-{ "extends": "./.nuxt/tsconfig.json", "exclude": ["public"] }
+{ "extends": "./.nuxt/tsconfig.json", "exclude": ["public", "dist", ".nuxt/dist", ".output"] }

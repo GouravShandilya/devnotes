@@ -30,7 +30,7 @@ usePageSeo({
   title: post.title,
   description: post.description,
   path: post.path,
-  image: post.cover,
+  image: `/og/${post.slug}.png`,
   type: 'article',
   publishedTime: post.date,
   modifiedTime: post.updated,

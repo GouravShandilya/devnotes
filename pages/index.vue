@@ -6,7 +6,7 @@ const tools = await useAllTools()
 const latest = computed(() => posts.value.slice(0, 6))
 const featuredTools = computed(() => tools.value.filter((t) => t.featured))
 
-usePageSeo({ ...staticPages.home!, image: '/images/covers/home-hero.jpg' })
+usePageSeo(staticPages.home!)
 useSchemaOrg([
   defineWebSite({ name: 'DevNotes', description: staticPages.home!.description }),
   defineWebPage({

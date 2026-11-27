@@ -49,7 +49,6 @@ for (const dir of ['content/blog', 'content/tools']) {
     slugs.push(basename(data.cover || `/images/covers/${basename(f, '.md')}.jpg`, '.jpg'))
   }
 }
-slugs.push('home-hero', 'about')
 
 for (const slug of new Set(slugs)) {
   await sharp(Buffer.from(svgFor(slug)))

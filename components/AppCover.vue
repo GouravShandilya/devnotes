@@ -32,7 +32,7 @@ const imgAttrs = computed(() => ({
     format="avif,webp"
     :loading="priority ? 'eager' : 'lazy'"
     :fetchpriority="priority ? 'high' : 'auto'"
-    :preload="priority"
+    :preload="priority ? { fetchPriority: 'high' } : false"
     :img-attrs="imgAttrs"
   />
 </template>

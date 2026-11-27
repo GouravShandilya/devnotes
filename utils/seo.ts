@@ -1,4 +1,7 @@
 export const SITE_NAME = 'DevNotes'
+export const DEFAULT_OG_IMAGE = '/og/default.png'
+export const OG_WIDTH = 1200
+export const OG_HEIGHT = 630
 export const TITLE_MAX = 60
 export const DESCRIPTION_MIN = 70
 export const DESCRIPTION_MAX = 160
@@ -8,7 +11,7 @@ export interface PageMeta {
   description: string
   /** Site-relative path, e.g. /blog/page/2 */
   path: string
-  /** Absolute or site-relative image URL for social cards */
+  /** Absolute or site-relative image URL for social cards (defaults to /og/default.png) */
   image?: string
   type?: 'website' | 'article'
   publishedTime?: string

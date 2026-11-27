@@ -1,4 +1,12 @@
-import { absoluteUrl, fullTitle, SITE_NAME, type PageMeta } from '~/utils/seo'
+import {
+  absoluteUrl,
+  DEFAULT_OG_IMAGE,
+  fullTitle,
+  OG_HEIGHT,
+  OG_WIDTH,
+  SITE_NAME,
+  type PageMeta,
+} from '~/utils/seo'
 
 interface SeoLinks {
   prev?: string
@@ -10,7 +18,7 @@ export function usePageSeo(meta: PageMeta, links: SeoLinks = {}) {
   const origin = useSiteConfig().url
   const url = absoluteUrl(origin, meta.path)
   const title = fullTitle(meta.title)
-  const image = meta.image ? absoluteUrl(origin, meta.image) : undefined
+  const image = absoluteUrl(origin, meta.image ?? DEFAULT_OG_IMAGE)
 
   useSeoMeta({
     title,
@@ -21,10 +29,14 @@ export function usePageSeo(meta: PageMeta, links: SeoLinks = {}) {
     ogUrl: url,
     ogSiteName: SITE_NAME,
     ogImage: image,
+    ogImageWidth: OG_WIDTH,
+    ogImageHeight: OG_HEIGHT,
+    ogImageAlt: title,
     twitterCard: 'summary_large_image',
     twitterTitle: title,
     twitterDescription: meta.description,
     twitterImage: image,
+    twitterImageAlt: title,
     articlePublishedTime: meta.publishedTime,
     articleModifiedTime: meta.modifiedTime,
     robots: meta.noindex ? 'noindex, follow' : undefined,

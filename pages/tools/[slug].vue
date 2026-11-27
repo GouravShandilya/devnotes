@@ -23,7 +23,7 @@ usePageSeo({
   title: tool.title,
   description: tool.description,
   path: tool.path,
-  image: tool.cover,
+  image: `/og/${tool.slug}.png`,
   modifiedTime: tool.updated,
 })
 useSchemaOrg([
